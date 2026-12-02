@@ -1,5 +1,7 @@
 export type Locale = "fr" | "en";
 export type DomainKey = "energy" | "robotics" | "ai";
+export type ContactDomain = DomainKey | "digital";
+export type ServiceKey = "web" | "mobile" | "software" | "automation";
 export type ProfileKey = "individual" | "enterprise" | "institution";
 
 const fr = {
@@ -13,8 +15,12 @@ const fr = {
     robotics: "Robotique",
     ai: "IA",
     solutions: "Solutions",
+    services: "Services",
+    work: "Réalisations",
     contact: "Contact",
     cta: "Demander une démo",
+    themeLight: "Mode clair",
+    themeDark: "Mode sombre",
     menu: "Ouvrir le menu",
     close: "Fermer le menu",
     language: "Langue",
@@ -82,6 +88,74 @@ const fr = {
         cta: "Lancer un projet IA",
       },
     },
+  },
+  impact: {
+    eyebrow: "L'Afrique en mouvement",
+    title: "La technologie transforme déjà le continent",
+    lead: "De Yaoundé à Lagos, l'énergie solaire, les drones, l'automatisation et le numérique changent la façon de produire, de soigner et d'entreprendre. ERAICO construit ces solutions ici, pour ici.",
+    statValue: "17 GW",
+    statLabel: "de capacité solaire record attendue en Afrique en 2026, en hausse de 45 % sur un an",
+    statSource: "Source : Ember, 2026",
+    captions: {
+      city: "Yaoundé, Cameroun : des villes qui se modernisent",
+      solar: "Centrales solaires : l'énergie propre à grande échelle",
+      grid: "Ingénieurs africains sur les réseaux électriques",
+      drone: "Drones agricoles : l'agriculture de précision",
+      code: "Une nouvelle génération formée au numérique",
+    },
+  },
+  services: {
+    eyebrow: "Services numériques & IA",
+    title: "Nous construisons les outils qui font grandir votre activité",
+    lead: "Sites web, applications mobiles, logiciels de gestion et automatisation : conçus avec l'IA, livrés plus vite, pensés pour le marché camerounais (Mobile Money, connexion faible, bilingue).",
+    from: "Délai indicatif",
+    start: "Démarrer ce projet",
+    included: "Toujours inclus : hébergement, nom de domaine, formation de vos équipes et maintenance.",
+    items: {
+      web: {
+        name: "Création de sites web",
+        text: "Sites vitrines, e-commerce et plateformes sur mesure, rapides, bilingues et optimisés pour Google.",
+        points: ["Site vitrine et landing pages", "Boutique en ligne avec Mobile Money", "Référencement (SEO) et analytics"],
+        delay: "dès 2 semaines",
+      },
+      mobile: {
+        name: "Applications mobiles",
+        text: "Applications Android et iOS performantes, même avec une connexion limitée, avec paiements et notifications.",
+        points: ["Android et iOS (une seule base de code)", "Paiement Orange Money / MTN MoMo", "Mode hors ligne et notifications"],
+        delay: "dès 6 semaines",
+      },
+      software: {
+        name: "Logiciels de gestion (SaaS, ERP)",
+        text: "Logiciels métiers en ligne pour gérer ventes, stocks, clients, facturation et équipes, depuis n'importe où.",
+        points: ["SaaS, ERP, CRM et point de vente", "Tableaux de bord en temps réel", "Accès multi-utilisateurs sécurisé"],
+        delay: "dès 4 semaines",
+      },
+      automation: {
+        name: "Automatisation des tâches par l'IA",
+        text: "Agents IA et flux automatisés qui traitent vos tâches répétitives : relances, devis, rapports, service client.",
+        points: ["Chatbots WhatsApp et site web", "Traitement automatique de documents", "Intégration à vos outils existants"],
+        delay: "dès 1 semaine",
+      },
+    },
+  },
+  work: {
+    eyebrow: "Nos réalisations",
+    title: "Des produits réels, déjà utilisés",
+    lead: "Notre équipe conçoit et livre des plateformes complètes. Voici une sélection de projets réalisés.",
+    visit: "Voir le projet",
+    status: { live: "En ligne", progress: "En développement" },
+    items: [
+      { name: "Optica", category: "SaaS · Santé", text: "Logiciel de gestion pour opticiens au Cameroun : point de vente, stock, dossiers patients, rendez-vous et caisse.", tags: ["SaaS", "Supabase", "Point de vente"], url: "https://opti-stream-cameroon.lovable.app", status: "live" },
+      { name: "PharmAply", category: "Application mobile · Santé", text: "Plateforme qui relie patients, pharmacies et livreurs : recherche de médicaments, ordonnances, réservation, QR code et gestion de stock.", tags: ["Android / iOS", "Cartographie", "QR code"], url: "", status: "progress" },
+      { name: "Afreelance", category: "Plateforme web · Emploi", text: "Plateforme de mise en relation entre freelances et clients africains, avec paiements Mobile Money intégrés.", tags: ["Marketplace", "Mobile Money", "Node.js"], url: "https://afreelance.onrender.com", status: "live" },
+      { name: "Chrine Digital Agency", category: "Site web · Agence", text: "Site vitrine et outil d'acquisition de clients d'une agence digitale camerounaise, optimisé pour le référencement.", tags: ["WordPress", "SEO", "Lead generation"], url: "https://chrinedigital.com", status: "live" },
+    ],
+  },
+  cta: {
+    title: "Votre prochain projet peut être en ligne le mois prochain",
+    text: "Un échange de 30 minutes suffit pour cadrer votre besoin, estimer le budget et fixer un calendrier.",
+    primary: "Réserver un échange gratuit",
+    secondary: "Voir nos services",
   },
   audience: {
     eyebrow: "Solutions sur mesure",
@@ -158,7 +232,7 @@ const fr = {
       mailSubject: "Demande de projet ERAICO",
     },
     profiles: { individual: "Particulier", enterprise: "Entreprise", institution: "Institution" },
-    domainsList: { energy: "Énergie", robotics: "Robotique", ai: "IA" },
+    domainsList: { energy: "Énergie", robotics: "Robotique", ai: "IA", digital: "Digital & logiciels" },
   },
   footer: {
     tagline: "Énergie, robotique et intelligence artificielle au service du Cameroun.",
@@ -183,8 +257,12 @@ const en: Dictionary = {
     robotics: "Robotics",
     ai: "AI",
     solutions: "Solutions",
+    services: "Services",
+    work: "Our Work",
     contact: "Contact",
     cta: "Request a Demo",
+    themeLight: "Light mode",
+    themeDark: "Dark mode",
     menu: "Open menu",
     close: "Close menu",
     language: "Language",
@@ -252,6 +330,74 @@ const en: Dictionary = {
         cta: "Start an AI project",
       },
     },
+  },
+  impact: {
+    eyebrow: "Africa in motion",
+    title: "Technology is already transforming the continent",
+    lead: "From Yaoundé to Lagos, solar power, drones, automation and digital tools are changing how people produce, heal and do business. ERAICO builds these solutions here, for here.",
+    statValue: "17 GW",
+    statLabel: "record solar capacity expected in Africa in 2026, up 45% year on year",
+    statSource: "Source: Ember, 2026",
+    captions: {
+      city: "Yaoundé, Cameroon: cities on the move",
+      solar: "Solar plants: clean energy at scale",
+      grid: "African engineers on the power grid",
+      drone: "Farming drones: precision agriculture",
+      code: "A new generation trained in digital skills",
+    },
+  },
+  services: {
+    eyebrow: "Digital & AI services",
+    title: "We build the tools that grow your business",
+    lead: "Websites, mobile apps, management software and automation: built with AI, delivered faster, designed for the Cameroonian market (Mobile Money, low bandwidth, bilingual).",
+    from: "Indicative timeline",
+    start: "Start this project",
+    included: "Always included: hosting, domain name, team training and maintenance.",
+    items: {
+      web: {
+        name: "Website development",
+        text: "Showcase sites, e-commerce and custom platforms: fast, bilingual and optimised for Google.",
+        points: ["Showcase sites and landing pages", "Online stores with Mobile Money", "SEO and analytics"],
+        delay: "from 2 weeks",
+      },
+      mobile: {
+        name: "Mobile applications",
+        text: "High-performance Android and iOS apps that work even on limited connections, with payments and notifications.",
+        points: ["Android and iOS (one codebase)", "Orange Money / MTN MoMo payments", "Offline mode and notifications"],
+        delay: "from 6 weeks",
+      },
+      software: {
+        name: "Management software (SaaS, ERP)",
+        text: "Online business software to manage sales, stock, customers, invoicing and teams, from anywhere.",
+        points: ["SaaS, ERP, CRM and point of sale", "Real-time dashboards", "Secure multi-user access"],
+        delay: "from 4 weeks",
+      },
+      automation: {
+        name: "AI task automation",
+        text: "AI agents and automated workflows that handle your repetitive tasks: follow-ups, quotes, reports, customer service.",
+        points: ["WhatsApp and website chatbots", "Automatic document processing", "Integration with your existing tools"],
+        delay: "from 1 week",
+      },
+    },
+  },
+  work: {
+    eyebrow: "Our work",
+    title: "Real products, already in use",
+    lead: "Our team designs and ships complete platforms. Here is a selection of delivered projects.",
+    visit: "View project",
+    status: { live: "Live", progress: "In development" },
+    items: [
+      { name: "Optica", category: "SaaS · Healthcare", text: "Management software for opticians in Cameroon: point of sale, stock, patient records, appointments and cash register.", tags: ["SaaS", "Supabase", "Point of sale"], url: "https://opti-stream-cameroon.lovable.app", status: "live" },
+      { name: "PharmAply", category: "Mobile app · Healthcare", text: "Platform connecting patients, pharmacies and couriers: medicine search, prescriptions, reservations, QR codes and stock management.", tags: ["Android / iOS", "Maps", "QR code"], url: "", status: "progress" },
+      { name: "Afreelance", category: "Web platform · Jobs", text: "Marketplace connecting African freelancers and clients, with built-in Mobile Money payments.", tags: ["Marketplace", "Mobile Money", "Node.js"], url: "https://afreelance.onrender.com", status: "live" },
+      { name: "Chrine Digital Agency", category: "Website · Agency", text: "Showcase website and client acquisition tool for a Cameroonian digital agency, optimised for search.", tags: ["WordPress", "SEO", "Lead generation"], url: "https://chrinedigital.com", status: "live" },
+    ],
+  },
+  cta: {
+    title: "Your next project could be live next month",
+    text: "A 30-minute call is enough to scope your needs, estimate the budget and set a timeline.",
+    primary: "Book a free call",
+    secondary: "See our services",
   },
   audience: {
     eyebrow: "Tailored Solutions",
@@ -328,7 +474,7 @@ const en: Dictionary = {
       mailSubject: "ERAICO project request",
     },
     profiles: { individual: "Individual", enterprise: "Enterprise", institution: "Institution" },
-    domainsList: { energy: "Energy", robotics: "Robotics", ai: "AI" },
+    domainsList: { energy: "Energy", robotics: "Robotics", ai: "AI", digital: "Digital & software" },
   },
   footer: {
     tagline: "Energy, robotics and artificial intelligence for Cameroon.",

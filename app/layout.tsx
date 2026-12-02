@@ -33,16 +33,29 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={montserrat.variable}>
+    <html lang="fr" className={montserrat.variable} suppressHydrationWarning>
       <head>
         {/* Applique la langue mémorisée avant l'hydratation */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var l=localStorage.getItem('eraico-locale');if(l==='en'||l==='fr')document.documentElement.lang=l}catch(e){}`,
+            __html: `(function(){var d=document.documentElement;try{var l=localStorage.getItem('eraico-locale');if(l==='en'||l==='fr')d.lang=l;var t=localStorage.getItem('eraico-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(sessionStorage.getItem('eraico-intro'))d.classList.add('intro-seen');else sessionStorage.setItem('eraico-intro','1')}catch(e){}})()`,
           }}
         />
       </head>
       <body className="font-sans antialiased">
+        {/* Animation du logo au chargement : une fois par session, désactivée si mouvement réduit */}
+        <div id="intro" aria-hidden="true">
+          <div className="intro-inner">
+            <div className="intro-emblem-wrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="intro-emblem" src="/logos/eraico-emblem-white.svg" alt="" />
+              <span className="intro-shine" />
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="intro-word" src="/logos/eraico-logotype-white.svg" alt="" />
+            <div className="intro-bar"><span /></div>
+          </div>
+        </div>
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

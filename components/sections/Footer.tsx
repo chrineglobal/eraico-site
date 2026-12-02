@@ -11,7 +11,8 @@ export function Footer() {
     { href: "#energy", label: t.nav.energy },
     { href: "#robotics", label: t.nav.robotics },
     { href: "#ai", label: t.nav.ai },
-    { href: "#solutions", label: t.nav.solutions },
+    { href: "#services", label: t.nav.services },
+    { href: "#work", label: t.nav.work },
     { href: "#contact", label: t.nav.contact },
   ];
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { Photo, PHOTOS } from "@/components/ui/Photo";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -35,6 +36,10 @@ export function TrustMetrics() {
 
   return (
     <section className="relative overflow-hidden bg-navy py-20 text-white lg:py-28" aria-labelledby="trust-title">
+      <div className="pointer-events-none absolute inset-0 opacity-25" aria-hidden="true">
+        <Photo id={PHOTOS.yaounde} alt="" sizes="100vw" />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy via-navy/90 to-navy" aria-hidden="true" />
       <div className="grid-lines-dark pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-electric/20 blur-[120px]" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">

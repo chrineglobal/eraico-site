@@ -5,13 +5,14 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import type { Locale } from "@/lib/i18n/translations";
 
 function LangToggle({ compact = false }: { compact?: boolean }) {
   const { locale, setLocale, t } = useTranslation();
   const options: Locale[] = ["fr", "en"];
   return (
-    <div role="group" aria-label={t.nav.language} className="relative inline-flex rounded-full bg-mist p-1">
+    <div role="group" aria-label={t.nav.language} className="relative inline-flex rounded-full bg-surface p-1">
       {options.map((l) => (
         <button
           key={l}
@@ -19,11 +20,11 @@ function LangToggle({ compact = false }: { compact?: boolean }) {
           onClick={() => setLocale(l)}
           aria-pressed={locale === l}
           className={`relative z-10 rounded-full px-3 text-xs font-semibold uppercase transition-colors ${compact ? "min-h-[44px] min-w-[52px]" : "h-8 min-w-[44px]"} ${
-            locale === l ? "text-white" : "text-navy hover:text-electric"
+            locale === l ? "text-white" : "text-ink hover:text-accent"
           }`}
         >
           {locale === l && (
-            <motion.span layoutId={compact ? "lang-pill-m" : "lang-pill"} className="absolute inset-0 -z-10 rounded-full bg-navy" transition={{ type: "spring", stiffness: 500, damping: 35 }} />
+            <motion.span layoutId={compact ? "lang-pill-m" : "lang-pill"} className="absolute inset-0 -z-10 rounded-full bg-pill" transition={{ type: "spring", stiffness: 500, damping: 35 }} />
           )}
           {l}
         </button>
@@ -60,56 +61,62 @@ export function Navbar() {
     { href: "#energy", label: t.nav.energy },
     { href: "#robotics", label: t.nav.robotics },
     { href: "#ai", label: t.nav.ai },
-    { href: "#solutions", label: t.nav.solutions },
+    { href: "#services", label: t.nav.services },
+    { href: "#work", label: t.nav.work },
     { href: "#contact", label: t.nav.contact },
   ];
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-mist bg-white/75 shadow-[0_8px_30px_rgba(7,27,59,0.06)] backdrop-blur-xl" : "bg-white/40 backdrop-blur-md"
+        scrolled ? "border-b border-line bg-page/75 shadow-[0_8px_30px_rgba(7,27,59,0.06)] backdrop-blur-xl" : "bg-page/40 backdrop-blur-md"
       }`}
     >
       <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8" aria-label="Principal">
         {/* Zone de protection du logo : padding vertical ≥ hauteur du « E » */}
         <a href="#top" aria-label={t.nav.home} className="flex shrink-0 items-center py-3">
-          <Image src="/logos/eraico-horizontal.svg" alt="ERAICO — Innovation Beyond Limits" width={176} height={26} priority className="h-auto w-[160px] min-w-[160px] sm:w-[176px]" />
+          <Image src="/logos/eraico-horizontal.svg" alt="ERAICO — Innovation Beyond Limits" width={176} height={26} priority className="h-auto w-[160px] min-w-[160px] sm:w-[176px] dark:hidden" />
+          <Image src="/logos/eraico-horizontal-white.svg" alt="ERAICO — Innovation Beyond Limits" width={176} height={26} priority className="hidden h-auto w-[160px] min-w-[160px] sm:w-[176px] dark:block" />
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 xl:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="rounded-full px-4 py-2 text-sm font-medium text-navy transition-colors hover:bg-mist hover:text-electric">
+              <a href={l.href} className="rounded-full px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface hover:text-accent">
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
+          <ThemeToggle />
           <LangToggle />
-          <a href="#contact" className="inline-flex h-11 items-center rounded-full bg-electric px-5 text-sm font-semibold text-white transition-colors hover:bg-navy">
+          <a href="#contact" className="inline-flex h-11 items-center rounded-full bg-electric px-5 text-sm font-semibold text-white transition-colors hover:bg-navy dark:hover:bg-cyan dark:hover:text-navy">
             {t.nav.cta}
           </a>
         </div>
 
+        <div className="flex items-center gap-1 xl:hidden">
+        <ThemeToggle />
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label={t.nav.menu}
           aria-expanded={open}
           aria-controls="mobile-drawer"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-navy hover:bg-mist lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-surface"
         >
           <Menu size={22} />
         </button>
+        </div>
       </nav>
 
       <AnimatePresence>
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-50 bg-navy/40 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-50 bg-navy/40 backdrop-blur-sm xl:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -121,7 +128,7 @@ export function Navbar() {
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className="fixed inset-y-0 right-0 z-50 flex w-[86%] max-w-sm flex-col bg-white p-6 shadow-2xl lg:hidden"
+              className="fixed inset-y-0 right-0 z-50 flex w-[86%] max-w-sm flex-col bg-card p-6 shadow-2xl xl:hidden"
               initial={reduce ? { opacity: 0 } : { x: "100%" }}
               animate={reduce ? { opacity: 1 } : { x: 0 }}
               exit={reduce ? { opacity: 0 } : { x: "100%" }}
@@ -129,20 +136,20 @@ export function Navbar() {
             >
               <div className="flex items-center justify-between">
                 <LangToggle compact />
-                <button type="button" onClick={() => setOpen(false)} aria-label={t.nav.close} className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-mist">
+                <button type="button" onClick={() => setOpen(false)} aria-label={t.nav.close} className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-surface">
                   <X size={22} />
                 </button>
               </div>
               <ul className="mt-8 flex flex-col gap-1">
                 {links.map((l) => (
                   <li key={l.href}>
-                    <a href={l.href} onClick={() => setOpen(false)} className="flex min-h-[52px] items-center rounded-xl px-4 text-lg font-semibold text-navy hover:bg-mist">
+                    <a href={l.href} onClick={() => setOpen(false)} className="flex min-h-[52px] items-center rounded-xl px-4 text-lg font-semibold text-ink hover:bg-surface">
                       {l.label}
                     </a>
                   </li>
                 ))}
               </ul>
-              <a href="#contact" onClick={() => setOpen(false)} className="mt-auto inline-flex min-h-[52px] items-center justify-center rounded-full bg-electric px-6 font-semibold text-white hover:bg-navy">
+              <a href="#contact" onClick={() => setOpen(false)} className="mt-auto inline-flex min-h-[52px] items-center justify-center rounded-full bg-electric px-6 font-semibold text-white hover:bg-navy dark:hover:bg-cyan dark:hover:text-navy">
                 {t.nav.cta}
               </a>
             </motion.div>

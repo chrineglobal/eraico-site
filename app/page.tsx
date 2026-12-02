@@ -1,8 +1,12 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { ImpactGallery } from "@/components/sections/ImpactGallery";
 import { PillarsBento } from "@/components/sections/PillarsBento";
+import { DigitalServices } from "@/components/sections/DigitalServices";
+import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { AudienceTabs } from "@/components/sections/AudienceTabs";
 import { TrustMetrics } from "@/components/sections/TrustMetrics";
+import { CTABand } from "@/components/sections/CTABand";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
@@ -12,9 +16,13 @@ export default function Home() {
       <Navbar />
       <main id="top">
         <HeroSection />
+        <ImpactGallery />
         <PillarsBento />
+        <DigitalServices />
+        <WorkShowcase />
         <AudienceTabs />
         <TrustMetrics />
+        <CTABand />
         <ContactSection />
       </main>
       <Footer />

@@ -1,21 +1,54 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  /* Marque ERAICO (fixe) */
   --bg-primary: #FFFFFF;       /* ~60% : blanc architectural */
   --brand-navy: #071B3B;       /* ~25% : titres, texte, blocs sombres */
   --brand-electric: #0866D9;   /* ~10% : CTA, états actifs, liens */
   --brand-cyan: #20A5F5;       /* ~5%  : dégradés discrets, accents techniques */
   --surface-mist: #EEF2F8;     /* cartes Bento, bordures, surfaces neutres */
   --text-muted: #4A5568;       /* légendes, métadonnées, texte secondaire */
+
+  /* Jetons sémantiques (mode clair) */
+  --page: var(--bg-primary);
+  --card: #FFFFFF;
+  --surface: var(--surface-mist);
+  --ink: var(--brand-navy);
+  --ink-muted: var(--text-muted);
+  --line: #D5DEEB;
+  --accent-text: var(--brand-electric);
+  --pill: var(--brand-navy);
+  color-scheme: light;
+}
+
+.dark {
+  /* Mode sombre : fonds bleu nuit, texte blanc, accents en bleu clair (contraste AA) */
+  --page: #040D1E;
+  --card: #0A1A33;
+  --surface: #0D2242;
+  --ink: #F3F6FB;
+  --ink-muted: #A9B8CF;
+  --line: #1E3558;
+  --accent-text: var(--brand-cyan);
+  --pill: var(--brand-electric);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-bg: var(--bg-primary);
   --color-navy: var(--brand-navy);
   --color-electric: var(--brand-electric);
   --color-cyan: var(--brand-cyan);
   --color-mist: var(--surface-mist);
-  --color-muted: var(--text-muted);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent-text);
+  --color-pill: var(--pill);
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -26,57 +59,32 @@ html {
 }
 
 body {
-  background: var(--bg-primary);
-  color: var(--brand-navy);
+  background: var(--page);
+  color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-::selection {
-  background: var(--brand-electric);
-  color: #fff;
-}
+::selection { background: var(--brand-electric); color: #fff; }
 
 :focus-visible {
-  outline: 2px solid var(--brand-electric);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-.h1 {
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  line-height: 1.05;
-}
-
-.h2 {
-  font-weight: 600;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-}
-
-.eyebrow {
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.75rem;
-  color: var(--brand-electric);
-}
-
-.signature {
-  font-weight: 400;
-  letter-spacing: 0.25em;
-}
+.h1 { font-weight: 700; letter-spacing: -0.025em; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.05; }
+.h2 { font-weight: 600; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -0.015em; }
+.eyebrow { font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; color: var(--accent-text); }
+.signature { font-weight: 400; letter-spacing: 0.25em; }
 
 .grid-lines {
   background-image:
-    linear-gradient(to right, rgba(7, 27, 59, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(7, 27, 59, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
 }
-
 .grid-lines-dark {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -84,8 +92,41 @@ body {
   background-size: 56px 56px;
 }
 
+/* ---------- Animation du logo au chargement (CSS pur, sans dépendance JS) ---------- */
+#intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--brand-navy);
+  animation: intro-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+}
+#intro .intro-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; width: min(340px, 70vw); }
+#intro .intro-emblem-wrap { position: relative; width: 100%; overflow: hidden; }
+#intro .intro-emblem { width: 100%; display: block; clip-path: inset(0 100% 0 0); animation: intro-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards; }
+#intro .intro-shine {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask: url(/logos/eraico-emblem-white.svg) center / 100% 100% no-repeat;
+  mask: url(/logos/eraico-emblem-white.svg) center / 100% 100% no-repeat;
+}
+#intro .intro-shine::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(32, 165, 245, 0.85) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: intro-shine 1s ease-in-out 1.2s forwards;
+}
+#intro .intro-word { width: 82%; opacity: 0; transform: translateY(12px); animation: intro-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards; }
+#intro .intro-bar { width: 120px; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.12); overflow: hidden; }
+#intro .intro-bar span { display: block; height: 100%; width: 100%; background: var(--brand-cyan); transform: scaleX(0); transform-origin: left; animation: intro-load 1.9s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards; }
+html.intro-seen #intro { display: none; }
+
+@keyframes intro-draw { to { clip-path: inset(0 0 0 0); } }
+@keyframes intro-shine { to { transform: translateX(120%); } }
+@keyframes intro-rise { to { opacity: 1; transform: translateY(0); } }
+@keyframes intro-load { to { transform: scaleX(1); } }
+@keyframes intro-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  #intro { display: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

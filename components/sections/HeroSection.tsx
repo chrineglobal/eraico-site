@@ -125,11 +125,11 @@ function KineticRibbon() {
         initial={reduce ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="mx-auto mt-4 flex max-w-md items-center gap-3 rounded-2xl border border-mist bg-white/80 px-4 py-3 shadow-[0_10px_40px_rgba(7,27,59,0.08)] backdrop-blur"
+        className="mx-auto mt-4 flex max-w-md items-center gap-3 rounded-2xl border border-line bg-card/80 px-4 py-3 shadow-[0_10px_40px_rgba(7,27,59,0.08)] backdrop-blur"
         aria-live="polite"
       >
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-electric" />
-        <p className="text-sm text-navy">
+        <p className="text-sm text-ink">
           <span className="font-semibold">{t.pillars.items[active].name}</span>
           <span className="text-muted"> — {t.hero.nodes[active]}</span>
         </p>
@@ -149,23 +149,23 @@ export function HeroSection() {
       <div className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:py-24">
         <div>
-          <motion.p {...rise(0)} className="eyebrow inline-flex max-w-full items-center gap-2 rounded-full border border-mist bg-white/70 px-4 py-2 !text-[0.68rem] sm:!text-xs">
+          <motion.p {...rise(0)} className="eyebrow inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-card/70 px-4 py-2 !text-[0.68rem] sm:!text-xs">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" aria-hidden="true" />
             <span>{t.hero.badge}</span>
           </motion.p>
-          <motion.h1 {...rise(0.08)} className="h1 mt-6 text-navy">
+          <motion.h1 {...rise(0.08)} className="h1 mt-6 text-ink">
             {t.hero.titleA}{" "}
-            <span className="bg-gradient-to-r from-electric to-navy bg-clip-text text-transparent">{t.hero.titleB}</span>
+            <span className="bg-gradient-to-r from-electric to-navy dark:from-cyan dark:to-electric bg-clip-text text-transparent">{t.hero.titleB}</span>
           </motion.h1>
           <motion.p {...rise(0.16)} className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
             {t.hero.lead}
           </motion.p>
           <motion.div {...rise(0.24)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#solutions" className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-electric px-7 font-semibold text-white transition-colors hover:bg-navy">
+            <a href="#solutions" className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-electric px-7 font-semibold text-white transition-colors hover:bg-navy dark:hover:bg-cyan dark:hover:text-navy">
               {t.hero.primary}
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
-            <a href="#contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-navy px-7 font-semibold text-navy transition-colors hover:bg-navy hover:text-white">
+            <a href="#contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-ink px-7 font-semibold text-ink transition-colors hover:bg-ink hover:text-page">
               <MessageCircle size={18} />
               {t.hero.secondary}
             </a>

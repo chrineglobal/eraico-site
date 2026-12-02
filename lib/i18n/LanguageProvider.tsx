@@ -55,7 +55,7 @@ export function useTranslation(): LanguageContextValue {
 /** Évènement utilisé pour pré-remplir le formulaire de contact depuis une autre section. */
 export const PREFILL_EVENT = "eraico:prefill";
 export interface PrefillDetail {
-  domain?: "energy" | "robotics" | "ai";
+  domain?: "energy" | "robotics" | "ai" | "digital";
   profile?: "individual" | "enterprise" | "institution";
 }
 export function prefillContact(detail: PrefillDetail) {
