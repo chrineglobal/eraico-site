@@ -17,6 +17,7 @@ const fr = {
     solutions: "Solutions",
     services: "Services",
     work: "Réalisations",
+    team: "Équipe",
     contact: "Contact",
     cta: "Demander une démo",
     themeLight: "Mode clair",
@@ -151,6 +152,17 @@ const fr = {
       { name: "Chrine Digital Agency", category: "Site web · Agence", text: "Site vitrine et outil d'acquisition de clients d'une agence digitale camerounaise, optimisé pour le référencement.", tags: ["WordPress", "SEO", "Lead generation"], url: "https://chrinedigital.com", status: "live" },
     ],
   },
+  team: {
+    eyebrow: "Notre équipe",
+    title: "Les fondateurs derrière ERAICO",
+    lead: "Trois ingénieurs et entrepreneurs camerounais, réunis pour faire de l'énergie, de la robotique et de l'IA des leviers de développement.",
+    soon: "Photo à venir",
+    members: [
+      { name: "Guia Emmanuel", role: "Co-fondateur & PDG", photo: "/team/guia.webp" },
+      { name: "Che Princewill", role: "Co-fondateur & CEO", photo: "" },
+      { name: "Christian Nanga", role: "Co-fondateur & CTO", photo: "/team/christian.webp" },
+    ],
+  },
   cta: {
     title: "Votre prochain projet peut être en ligne le mois prochain",
     text: "Un échange de 30 minutes suffit pour cadrer votre besoin, estimer le budget et fixer un calendrier.",
@@ -259,6 +271,7 @@ const en: Dictionary = {
     solutions: "Solutions",
     services: "Services",
     work: "Our Work",
+    team: "Team",
     contact: "Contact",
     cta: "Request a Demo",
     themeLight: "Light mode",
@@ -391,6 +404,17 @@ const en: Dictionary = {
       { name: "PharmAply", category: "Mobile app · Healthcare", text: "Platform connecting patients, pharmacies and couriers: medicine search, prescriptions, reservations, QR codes and stock management.", tags: ["Android / iOS", "Maps", "QR code"], url: "", status: "progress" },
       { name: "Afreelance", category: "Web platform · Jobs", text: "Marketplace connecting African freelancers and clients, with built-in Mobile Money payments.", tags: ["Marketplace", "Mobile Money", "Node.js"], url: "https://afreelance.onrender.com", status: "live" },
       { name: "Chrine Digital Agency", category: "Website · Agency", text: "Showcase website and client acquisition tool for a Cameroonian digital agency, optimised for search.", tags: ["WordPress", "SEO", "Lead generation"], url: "https://chrinedigital.com", status: "live" },
+    ],
+  },
+  team: {
+    eyebrow: "Our team",
+    title: "The founders behind ERAICO",
+    lead: "Three Cameroonian engineers and entrepreneurs, united to turn energy, robotics and AI into drivers of development.",
+    soon: "Photo coming soon",
+    members: [
+      { name: "Guia Emmanuel", role: "Co-founder & Chairman (PDG)", photo: "/team/guia.webp" },
+      { name: "Che Princewill", role: "Co-founder & CEO", photo: "" },
+      { name: "Christian Nanga", role: "Co-founder & CTO", photo: "/team/christian.webp" },
     ],
   },
   cta: {

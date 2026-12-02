@@ -13,6 +13,7 @@ export function Footer() {
     { href: "#ai", label: t.nav.ai },
     { href: "#services", label: t.nav.services },
     { href: "#work", label: t.nav.work },
+    { href: "#team", label: t.nav.team },
     { href: "#contact", label: t.nav.contact },
   ];
 

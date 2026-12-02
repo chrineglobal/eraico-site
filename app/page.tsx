@@ -7,6 +7,7 @@ import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { AudienceTabs } from "@/components/sections/AudienceTabs";
 import { TrustMetrics } from "@/components/sections/TrustMetrics";
 import { CTABand } from "@/components/sections/CTABand";
+import { TeamSection } from "@/components/sections/TeamSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
@@ -22,6 +23,7 @@ export default function Home() {
         <WorkShowcase />
         <AudienceTabs />
         <TrustMetrics />
+        <TeamSection />
         <CTABand />
         <ContactSection />
       </main>
