@@ -256,7 +256,7 @@ const fr = {
     lead: "Décrivez votre besoin : un ingénieur ERAICO vous répond sous 48 heures ouvrées.",
     location: "Yaoundé · Douala, Cameroun",
     email: "contact@eraico.cm",
-    phone: "+237 6XX XX XX XX",
+    phone: "+237 671 81 29 05",
     hours: "Lun – Ven, 8 h – 18 h",
     form: {
       name: "Nom complet",
@@ -546,7 +546,7 @@ const en: Dictionary = {
     lead: "Describe your needs: an ERAICO engineer will reply within 48 business hours.",
     location: "Yaoundé · Douala, Cameroon",
     email: "contact@eraico.cm",
-    phone: "+237 6XX XX XX XX",
+    phone: "+237 671 81 29 05",
     hours: "Mon – Fri, 8 am – 6 pm",
     form: {
       name: "Full name",

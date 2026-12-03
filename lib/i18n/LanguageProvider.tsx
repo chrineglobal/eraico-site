@@ -21,6 +21,7 @@ export interface PublicSettings {
   theme: "system" | "light" | "dark";
   banner: { enabled: boolean; text: L10n; link: string; linkLabel: L10n; style: "electric" | "navy" | "cyan" };
   whatsapp: { enabled: boolean; number: string; message: L10n };
+  chatbot: { enabled: boolean; name: string; teaserDelay: number; welcome: L10n; teaser: L10n };
   popup: { enabled: boolean; delay: number; title: L10n; text: L10n; cta: L10n };
   integrations: { ga4: string; metaPixel: string; gscVerify: string; bingVerify: string };
   works: Work[] | null;
@@ -35,7 +36,8 @@ export const DEFAULT_SETTINGS: PublicSettings = {
   animations: { intro: true, smooth: true, reveal: true },
   theme: "system",
   banner: { enabled: false, text: L(), link: "", linkLabel: L(), style: "electric" },
-  whatsapp: { enabled: false, number: "", message: L() },
+  whatsapp: { enabled: true, number: "+237671812905", message: L() },
+  chatbot: { enabled: true, name: "Assistant ERAICO", teaserDelay: 12, welcome: L(), teaser: L() },
   popup: { enabled: false, delay: 20, title: L(), text: L(), cta: L("Demander un devis", "Request a quote") },
   integrations: { ga4: "", metaPixel: "", gscVerify: "", bingVerify: "" },
   works: null,

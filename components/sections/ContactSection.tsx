@@ -13,7 +13,7 @@ export function ContactSection() {
   const info = [
     { Icon: MapPin, text: t.contact.location, href: undefined },
     { Icon: Mail, text: t.contact.email, href: `mailto:${t.contact.email}` },
-    { Icon: Phone, text: t.contact.phone, href: undefined },
+    { Icon: Phone, text: t.contact.phone, href: `tel:${t.contact.phone.replace(/\s/g, "")}` },
     { Icon: Clock, text: t.contact.hours, href: undefined },
   ];
   const perks = [

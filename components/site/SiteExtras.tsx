@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, MessageCircle, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { useQuote } from "@/components/quote/QuoteProvider";
+import { ChatWidget } from "@/components/site/ChatWidget";
 
 declare global {
   interface Window { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void }
@@ -216,7 +217,7 @@ export function SiteExtras() {
       <Tracker />
       <Integrations ga4={settings.integrations.ga4} pixel={settings.integrations.metaPixel} />
       <Banner />
-      <WhatsApp />
+      {settings.chatbot?.enabled ? <ChatWidget /> : <WhatsApp />}
       <Popup />
     </>
   );
