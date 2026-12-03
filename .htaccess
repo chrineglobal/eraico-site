@@ -7,7 +7,7 @@ RedirectMatch 403 ^/_leads(/|$)
 <FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|jsonl|log)$">
   Require all denied
 </FilesMatch>
-<FilesMatch "^_(bootstrap|blog|blog_seed)\.php$">
+<FilesMatch "^_(bootstrap|blog|blog_seed|chat_kb)\.php$">
   Require all denied
 </FilesMatch>
 RedirectMatch 403 ^/api/lib(/|$)
