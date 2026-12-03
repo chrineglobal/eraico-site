@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
@@ -41,6 +42,8 @@ export function Navbar() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -75,7 +78,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-line bg-page/75 shadow-[0_8px_30px_rgba(7,27,59,0.06)] backdrop-blur-xl" : "bg-page/40 backdrop-blur-md"
+        scrolled ? "border-b border-line bg-page/75 shadow-[0_8px_30px_rgba(7,27,59,0.06)] backdrop-blur-xl" : "bg-page/85 backdrop-blur-md"
       }`}
     >
       <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8" aria-label="Principal">
@@ -118,11 +121,13 @@ export function Navbar() {
         </div>
       </nav>
 
+      {mounted &&
+        createPortal(
       <AnimatePresence>
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-50 bg-navy/40 backdrop-blur-sm xl:hidden"
+              className="fixed inset-0 z-[90] bg-navy/70 backdrop-blur-sm xl:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -134,7 +139,7 @@ export function Navbar() {
               role="dialog"
               aria-modal="true"
               aria-label="Menu"
-              className="fixed inset-y-0 right-0 z-50 flex w-[86%] max-w-sm flex-col bg-card p-6 shadow-2xl xl:hidden"
+              data-lenis-prevent className="fixed inset-y-0 right-0 z-[91] flex w-[86%] max-w-sm flex-col overflow-y-auto border-l border-line bg-page p-6 shadow-2xl xl:hidden"
               initial={reduce ? { opacity: 0 } : { x: "100%" }}
               animate={reduce ? { opacity: 1 } : { x: 0 }}
               exit={reduce ? { opacity: 0 } : { x: "100%" }}
@@ -161,7 +166,9 @@ export function Navbar() {
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+          document.body,
+        )}
     </header>
   );
 }
