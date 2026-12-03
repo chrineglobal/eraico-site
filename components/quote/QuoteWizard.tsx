@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft, ArrowRight, Bot, Building, Building2, Check, CheckCircle2, HeartHandshake, Landmark, Loader2, Mail, Pencil, Rocket, Send, User, X,
   type LucideIcon,
@@ -10,6 +10,7 @@ import { track, useTranslation } from "@/lib/i18n/LanguageProvider";
 import { SERVICE_GROUPS, groupOf, type ServiceId } from "@/lib/i18n/quote";
 import { PillarGlyph } from "@/components/ui/PillarIcons";
 import { lockScroll } from "@/components/ui/SmoothScroll";
+import { useReduced } from "@/lib/useReduced";
 
 type Profile = "individual" | "startup" | "sme" | "large" | "public" | "ngo";
 export interface QuotePrefill {
@@ -119,7 +120,7 @@ const inputCls = (err?: string) =>
 export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onClose: () => void }) {
   const { locale, q, settings } = useTranslation();
   const formCfg = settings.form;
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [a, setA] = useState<Answers>(EMPTY);

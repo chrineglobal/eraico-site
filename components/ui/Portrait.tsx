@@ -1,7 +1,8 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { motion, useReducedMotionConfig } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReduced } from "@/lib/useReduced";
 
 /**
  * Portrait détouré dans un cadre rond gris clair : le buste est contenu dans le cercle,
@@ -31,7 +32,7 @@ interface PortraitProps {
 }
 
 export function Portrait({ src, alt, phase = 0, className = "", priority = false }: PortraitProps) {
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   return (
     <div className={`group/portrait relative aspect-[800/780] w-full ${className}`}>
       {/* Anneau décoratif animé autour du cercle */}

@@ -119,10 +119,17 @@ html.intro-seen #intro { display: none; }
 @keyframes ix-leave { to { transform: scale(1.18); opacity: 0; filter: blur(4px); } }
 @keyframes ix-out { to { clip-path: circle(0% at 50% 50%); visibility: hidden; } }
 
+@keyframes ix-soft-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes ix-soft-out { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  #intro { display: none; }
-  *, *::before, *::after {
+  /* Version douce : l'emblème apparaît en fondu, sans rotation ni tracé */
+  #intro { animation: ix-soft-out 0.6s ease 1.6s forwards !important; }
+  #intro .ix-stage { animation: ix-soft-in 0.7s ease both !important; }
+  #intro .ix-reveal { stroke-dashoffset: 0; animation: none !important; }
+  #intro .ix-trail, #intro .ix-comet, #intro .ix-shine, #intro .ix-ring2 { display: none; }
+  #intro .ix-ring { animation: none !important; stroke-dasharray: none; opacity: 0.6; }
+  *:not(#intro):not(#intro *), *:not(#intro *)::before, *:not(#intro *)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

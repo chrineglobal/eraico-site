@@ -1,12 +1,13 @@
 "use client";
 
-import { motion, useReducedMotionConfig, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { Portrait } from "@/components/ui/Portrait";
+import { useReduced } from "@/lib/useReduced";
 
 export function TeamSection() {
   const { t } = useTranslation();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
 
   const item: Variants = {
     hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 60, scale: 0.92, filter: "blur(8px)" },

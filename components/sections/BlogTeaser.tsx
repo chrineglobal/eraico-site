@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotionConfig } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { useReduced } from "@/lib/useReduced";
 
 export interface PostCard {
   slug: string; url: string; title: string; excerpt: string; cover: string; cover_alt: string;
@@ -17,7 +18,7 @@ export function formatDate(iso: string, locale: string) {
 /** Trois derniers articles du blog sur l'accueil (masqué tant que le blog est vide). */
 export function BlogTeaser() {
   const { t, locale } = useTranslation();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   const [posts, setPosts] = useState<PostCard[] | null>(null);
 
   useEffect(() => {

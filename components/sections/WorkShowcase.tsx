@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useReducedMotionConfig } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { defaultWorks, type MockKind } from "@/lib/works";
+import { useReduced } from "@/lib/useReduced";
 
 /** Maquettes d'interface stylisées (aux couleurs ERAICO) illustrant chaque type de produit. */
 function Mock({ kind }: { kind: MockKind }) {
@@ -114,7 +115,7 @@ function Mock({ kind }: { kind: MockKind }) {
 
 export function WorkShowcase() {
   const { t, locale, settings } = useTranslation();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   const works = (settings.works ?? defaultWorks()).filter((w) => !w.hidden);
   if (works.length === 0) return null;
 

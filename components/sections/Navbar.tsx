@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { lockScroll } from "@/components/ui/SmoothScroll";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useQuote } from "@/components/quote/QuoteProvider";
 import type { Locale } from "@/lib/i18n/translations";
+import { useReduced } from "@/lib/useReduced";
 
 function LangToggle({ compact = false }: { compact?: boolean }) {
   const { locale, setLocale, t } = useTranslation();
@@ -39,7 +40,7 @@ function LangToggle({ compact = false }: { compact?: boolean }) {
 export function Navbar({ home = "" }: { home?: string } = {}) {
   const { t } = useTranslation();
   const quote = useQuote();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);

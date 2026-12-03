@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Building2, Home, Landmark, Check } from "lucide-react";
 import { prefillContact, useTranslation } from "@/lib/i18n/LanguageProvider";
 import type { ProfileKey } from "@/lib/i18n/translations";
 import { Photo, PHOTOS } from "@/components/ui/Photo";
+import { useReduced } from "@/lib/useReduced";
 
 const TAB_PHOTO: Record<ProfileKey, { id: number; alt: string }> = {
   individual: { id: PHOTOS.laptopYellow, alt: "Jeune homme travaillant sur son ordinateur portable" },
@@ -21,7 +22,7 @@ const TABS: { key: ProfileKey; Icon: typeof Home }[] = [
 
 export function AudienceTabs() {
   const { t } = useTranslation();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   const [active, setActive] = useState<ProfileKey>("enterprise");
   const tab = t.audience.tabs[active];
   const ActiveIcon = TABS.find((x) => x.key === active)!.Icon;

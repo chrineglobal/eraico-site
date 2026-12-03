@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import type { DomainKey } from "@/lib/i18n/translations";
 import { PillarGlyph } from "@/components/ui/PillarIcons";
 import { useQuote } from "@/components/quote/QuoteProvider";
+import { useReduced } from "@/lib/useReduced";
 
 const FLOW_PATH =
   "M300 190 C360 100, 520 90, 540 190 C520 290, 360 280, 300 190 C240 100, 80 90, 60 190 C80 290, 240 280, 300 190 Z";
@@ -19,7 +20,7 @@ const NODES: { key: DomainKey; x: number; y: number }[] = [
 
 function KineticRibbon() {
   const { t } = useTranslation();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   const [active, setActive] = useState<DomainKey>("robotics");
 
   const mx = useMotionValue(0);
@@ -142,7 +143,7 @@ function KineticRibbon() {
 export function HeroSection() {
   const { t } = useTranslation();
   const quote = useQuote();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   const rise = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const } };
 

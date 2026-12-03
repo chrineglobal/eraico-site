@@ -1,15 +1,16 @@
 "use client";
 
-import { motion, useReducedMotionConfig } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, CalendarCheck } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { Photo, PHOTOS } from "@/components/ui/Photo";
 import { useQuote } from "@/components/quote/QuoteProvider";
+import { useReduced } from "@/lib/useReduced";
 
 export function CTABand() {
   const { t } = useTranslation();
   const quote = useQuote();
-  const reduce = useReducedMotionConfig();
+  const reduce = useReduced();
   return (
     <section className="px-5 pt-20 sm:px-8 lg:pt-28" aria-labelledby="cta-title">
       <motion.div

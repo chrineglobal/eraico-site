@@ -40,12 +40,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Applique la langue mémorisée avant l'hydratation */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;try{var adm=location.pathname.indexOf('/admin')===0;var c={};try{c=(JSON.parse(localStorage.getItem('eraico-site')||'{}').settings)||{}}catch(e){}var l=localStorage.getItem('eraico-locale');if(l==='en'||l==='fr')d.lang=l;var t=localStorage.getItem('eraico-theme')||(c.theme&&c.theme!=='system'?c.theme:null);if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(adm||(c.animations&&c.animations.intro===false)||sessionStorage.getItem('eraico-intro'))d.classList.add('intro-seen');else sessionStorage.setItem('eraico-intro','1')}catch(e){}})()`,
+            __html: `(function(){var d=document.documentElement;try{var adm=location.pathname.indexOf('/admin')===0;var c={};try{c=(JSON.parse(localStorage.getItem('eraico-site')||'{}').settings)||{}}catch(e){}var l=localStorage.getItem('eraico-locale');if(l==='en'||l==='fr')d.lang=l;var t=localStorage.getItem('eraico-theme')||(c.theme&&c.theme!=='system'?c.theme:null);if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');var home=location.pathname==='/'||location.pathname==='/index.html';var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};var internal=false;try{internal=!!document.referrer&&new URL(document.referrer).host===location.host&&nav.type!=='reload'}catch(e){}if(adm||!home||(c.animations&&c.animations.intro===false)||internal||nav.type==='back_forward')d.classList.add('intro-seen')}catch(e){}})()`,
           }}
         />
       </head>
       <body className="font-sans antialiased">
-        {/* Animation de l'emblème au chargement : une fois par session, désactivée si mouvement réduit */}
+        {/* Animation de l'emblème à l'arrivée sur l'accueil (version douce si l'appareil demande moins d'animations) */}
         <div id="intro" aria-hidden="true">
           <svg className="ix-svg" viewBox="0 0 710 275" xmlns="http://www.w3.org/2000/svg">
             <defs>
