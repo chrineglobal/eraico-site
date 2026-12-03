@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotionConfig } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { Photo, PHOTOS } from "@/components/ui/Photo";
@@ -9,7 +9,7 @@ import { Photo, PHOTOS } from "@/components/ui/Photo";
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const [display, setDisplay] = useState(reduce ? value : 0);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function TrustMetrics() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
 
   return (
     <section className="relative overflow-hidden bg-navy py-20 text-white lg:py-28" aria-labelledby="trust-title">

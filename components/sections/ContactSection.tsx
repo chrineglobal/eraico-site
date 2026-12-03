@@ -1,16 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotionConfig } from "framer-motion";
 import { ArrowRight, Clock, FileText, Mail, MapPin, Phone, ShieldCheck, Timer } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
-import { quoteTranslations } from "@/lib/i18n/quote";
 import { useQuote } from "@/components/quote/QuoteProvider";
 
 export function ContactSection() {
-  const { t, locale } = useTranslation();
-  const q = quoteTranslations[locale];
+  const { t, locale, q } = useTranslation();
   const { open } = useQuote();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
 
   const info = [
     { Icon: MapPin, text: t.contact.location, href: undefined },

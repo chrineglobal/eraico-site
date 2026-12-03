@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotionConfig, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Quote } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { useQuote } from "@/components/quote/QuoteProvider";
@@ -23,7 +23,7 @@ const THEME: Record<Who, { section: string; dark: boolean }> = {
 
 /** Révélation mot par mot, déclenchée à l'entrée dans l'écran. */
 function WordReveal({ text, className }: { text: string; className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const words = text.split(" ");
   return (
     <motion.span
@@ -54,7 +54,7 @@ function WordReveal({ text, className }: { text: string; className?: string }) {
 export function FounderWord({ who, reverse = false }: { who: Who; reverse?: boolean }) {
   const { t } = useTranslation();
   const { open } = useQuote();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const f = t.founders[who];
   const theme = THEME[who];
   const ref = useRef<HTMLElement>(null);
@@ -82,7 +82,7 @@ export function FounderWord({ who, reverse = false }: { who: Who; reverse?: bool
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Portrait src={PHOTO[who]} alt={`${f.name}, ${f.role}`} phase={who === "guia" ? 0 : who === "princewill" ? 1 : 2} />
+            <Portrait src={f.photo || PHOTO[who]} alt={`${f.name}, ${f.role}`} phase={who === "guia" ? 0 : who === "princewill" ? 1 : 2} />
           </motion.div>
         </motion.div>
 

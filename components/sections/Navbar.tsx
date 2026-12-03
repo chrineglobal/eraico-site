@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { lockScroll } from "@/components/ui/SmoothScroll";
@@ -39,7 +39,7 @@ function LangToggle({ compact = false }: { compact?: boolean }) {
 export function Navbar() {
   const { t } = useTranslation();
   const quote = useQuote();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -77,7 +77,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      style={{ top: "var(--banner-h, 0px)" }}
+      className={`fixed inset-x-0 z-50 transition-all duration-300 ${
         scrolled ? "border-b border-line bg-page/75 shadow-[0_8px_30px_rgba(7,27,59,0.06)] backdrop-blur-xl" : "bg-page/85 backdrop-blur-md"
       }`}
     >

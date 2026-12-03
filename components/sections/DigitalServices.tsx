@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotionConfig } from "framer-motion";
 import { ArrowRight, Bot, Check, Globe, LayoutDashboard, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
 import { prefillContact, useTranslation } from "@/lib/i18n/LanguageProvider";
 import type { ServiceKey } from "@/lib/i18n/translations";
@@ -15,7 +15,7 @@ const SERVICES: { key: ServiceKey; Icon: LucideIcon; quote: ServiceId }[] = [
 
 export function DigitalServices() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
 
   return (
     <section id="services" className="relative scroll-mt-20 overflow-hidden bg-surface/60 py-20 lg:py-28" aria-labelledby="services-title">

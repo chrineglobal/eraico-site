@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence } from "framer-motion";
-import { PREFILL_EVENT, type PrefillDetail } from "@/lib/i18n/LanguageProvider";
+import { PREFILL_EVENT, track, type PrefillDetail } from "@/lib/i18n/LanguageProvider";
 import type { ServiceId } from "@/lib/i18n/quote";
 import { QuoteWizard, type QuotePrefill } from "./QuoteWizard";
 
@@ -28,7 +28,7 @@ const PROFILE_MAP: Record<NonNullable<PrefillDetail["profile"]>, QuotePrefill["p
 export function QuoteProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<{ open: boolean; prefill?: QuotePrefill }>({ open: false });
 
-  const open = useCallback((prefill?: QuotePrefill) => setState({ open: true, prefill }), []);
+  const open = useCallback((prefill?: QuotePrefill) => { setState({ open: true, prefill }); track("quote_open"); }, []);
   const close = useCallback(() => setState((s) => ({ ...s, open: false })), []);
 
   // Les boutons existants (bento, onglets, services) déclenchent l'assistant via l'évènement de pré-remplissage.

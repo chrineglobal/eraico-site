@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotionConfig } from "framer-motion";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { Photo, PHOTOS } from "@/components/ui/Photo";
 
@@ -16,7 +16,7 @@ const TILES: { key: CaptionKey; id: number; cls: string; sizes: string }[] = [
 
 export function ImpactGallery() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
 
   return (
     <section className="relative py-20 lg:py-28" aria-labelledby="impact-title">

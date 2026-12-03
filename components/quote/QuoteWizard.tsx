@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
 import {
   ArrowLeft, ArrowRight, Bot, Building, Building2, Check, CheckCircle2, HeartHandshake, Landmark, Loader2, Mail, Pencil, Rocket, Send, User, X,
   type LucideIcon,
 } from "lucide-react";
-import { useTranslation } from "@/lib/i18n/LanguageProvider";
-import { quoteTranslations, SERVICE_GROUPS, groupOf, type ServiceId } from "@/lib/i18n/quote";
+import { track, useTranslation } from "@/lib/i18n/LanguageProvider";
+import { SERVICE_GROUPS, groupOf, type ServiceId } from "@/lib/i18n/quote";
 import { PillarGlyph } from "@/components/ui/PillarIcons";
 import { lockScroll } from "@/components/ui/SmoothScroll";
 
@@ -117,9 +117,9 @@ const inputCls = (err?: string) =>
 /* ---------- Assistant ---------- */
 
 export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onClose: () => void }) {
-  const { locale } = useTranslation();
-  const q = quoteTranslations[locale];
-  const reduce = useReducedMotion();
+  const { locale, q, settings } = useTranslation();
+  const formCfg = settings.form;
+  const reduce = useReducedMotionConfig();
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [a, setA] = useState<Answers>(EMPTY);
@@ -190,6 +190,7 @@ export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onCl
     if (s === 0 && !a.profile) e.profile = q.required;
     if (s === 1 && a.services.length === 0) e.services = q.needs.error;
     if (s === 2 && a.description.trim().length < 20) e.description = q.details.descriptionError;
+    if (!enabled(s)) return e;
     if (s === 3) {
       if (!isIndividual && a.company.trim().length < 2) e.company = q.org.companyError;
       if (a.city.trim().length < 2) e.city = q.org.cityError;
@@ -201,16 +202,22 @@ export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onCl
     if (s === 5) {
       if (a.name.trim().length < 3) e.name = q.contact.nameError;
       if (!EMAIL_RE.test(a.email.trim())) e.email = q.contact.emailError;
-      if (!PHONE_RE.test(a.phone.trim())) e.phone = q.contact.phoneError;
+      if ((formCfg.requirePhone || a.phone.trim()) && !PHONE_RE.test(a.phone.trim())) e.phone = q.contact.phoneError;
       if (!a.consent) e.consent = q.contact.consentError;
     }
     return e;
-  }, [a, q, isIndividual]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [a, q, isIndividual, formCfg]);
 
+  // Étapes désactivables depuis le tableau de bord (organisation = 3, budget = 4)
+  const enabled = (s: number) => !((s === 3 && !formCfg.steps.org) || (s === 4 && !formCfg.steps.budget));
   const go = (to: number) => {
-    setDir(to > step ? 1 : -1);
+    const forward = to > step;
+    while (!enabled(to)) to += forward ? 1 : -1;
+    setDir(forward ? 1 : -1);
     setStep(to);
     setRestored(false);
+    if (forward && status === "idle") track("quote_step", String(to));
   };
   const next = () => {
     const e = validate(step);
@@ -241,14 +248,14 @@ export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onCl
     if (groups.has("robotics") || groups.has("ai") || has("task_automation")) det.push([d.tech.process, a.techProcess || "—"]);
     det.push([d.description, a.description]);
     sections.push({ step: 2, title: q.steps[2], rows: det });
-    sections.push({
+    if (formCfg.steps.org) sections.push({
       step: 3, title: q.steps[3],
       rows: [
         ...(!isIndividual ? ([[q.org.company, a.company], [q.org.sector, pick(q.org.sectorOptions, a.sector)], [q.org.size, pick(q.org.sizeOptions, a.size)]] as [string, string][]) : []),
         [q.org.city, a.city], [q.org.website, a.website || "—"],
       ],
     });
-    sections.push({
+    if (formCfg.steps.budget) sections.push({
       step: 4, title: q.steps[4],
       rows: [[q.budget.budget, pick(q.budget.budgetOptions, a.budget)], [q.budget.timeline, pick(q.budget.timelineOptions, a.timeline)], [q.budget.role, pick(q.budget.roleOptions, a.role)], [q.budget.source, pick(q.budget.sourceOptions, a.source)]],
     });
@@ -275,13 +282,16 @@ export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onCl
       ref: reference, locale, hp: a.hp,
       name: a.name, email: a.email, phone: a.phone, company: a.company,
       services: a.services.map((s) => q.needs.items[s]),
+      budget: a.budget === null ? "" : q.budget.budgetOptions[a.budget],
       summary: summaryText(),
+      answers: { ...a, hp: undefined },
     };
     try {
-      const res = await fetch("/api/devis.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await fetch("/api/quote.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const json = (await res.json().catch(() => null)) as { ok?: boolean } | null;
       if (!res.ok || !json?.ok) throw new Error("failed");
       setStatus("done");
+      track("quote_submit", a.services.join(","));
     } catch {
       openMail(reference);
       setStatus("fallback");
@@ -291,7 +301,7 @@ export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onCl
 
   const openMail = (reference = ref) => {
     const body = `${q.mailSubject} — ${reference}\n\n${summaryText()}`;
-    window.location.href = `mailto:contact@eraico.cm?subject=${encodeURIComponent(`${q.mailSubject} — ${reference}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${formCfg.contactEmail}?subject=${encodeURIComponent(`${q.mailSubject} — ${reference}`)}&body=${encodeURIComponent(body)}`;
   };
 
   /* ---------- Contenu des étapes ---------- */
@@ -512,6 +522,7 @@ export function QuoteWizard({ prefill, onClose }: { prefill?: QuotePrefill; onCl
           <p className="relative mt-2 text-xl font-semibold leading-snug">{q.title}</p>
           <ol className="relative mt-8 space-y-1">
             {q.steps.map((label, i) => {
+              if (!enabled(i)) return null;
               const done = i < step || status !== "idle";
               const current = i === step && status === "idle";
               return (

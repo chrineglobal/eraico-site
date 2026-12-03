@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotionConfig } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 
@@ -116,7 +116,7 @@ function Mock({ kind }: { kind: MockKind }) {
 
 export function WorkShowcase() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
 
   return (
     <section id="work" className="scroll-mt-20 py-20 lg:py-28" aria-labelledby="work-title">

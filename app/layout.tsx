@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Applique la langue mémorisée avant l'hydratation */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var d=document.documentElement;try{var l=localStorage.getItem('eraico-locale');if(l==='en'||l==='fr')d.lang=l;var t=localStorage.getItem('eraico-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(sessionStorage.getItem('eraico-intro'))d.classList.add('intro-seen');else sessionStorage.setItem('eraico-intro','1')}catch(e){}})()`,
+            __html: `(function(){var d=document.documentElement;try{var adm=location.pathname.indexOf('/admin')===0;var c={};try{c=(JSON.parse(localStorage.getItem('eraico-site')||'{}').settings)||{}}catch(e){}var l=localStorage.getItem('eraico-locale');if(l==='en'||l==='fr')d.lang=l;var t=localStorage.getItem('eraico-theme')||(c.theme&&c.theme!=='system'?c.theme:null);if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))d.classList.add('dark');if(adm||(c.animations&&c.animations.intro===false)||sessionStorage.getItem('eraico-intro'))d.classList.add('intro-seen');else sessionStorage.setItem('eraico-intro','1')}catch(e){}})()`,
           }}
         />
       </head>

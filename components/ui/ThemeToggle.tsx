@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { track, useTranslation } from "@/lib/i18n/LanguageProvider";
 
 const KEY = "eraico-theme";
 
@@ -18,6 +18,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     const next = !dark;
     setDark(next);
     document.documentElement.classList.toggle("dark", next);
+    track("theme", next ? "dark" : "light");
     try {
       localStorage.setItem(KEY, next ? "dark" : "light");
     } catch {

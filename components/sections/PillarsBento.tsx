@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotionConfig } from "framer-motion";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { prefillContact, useTranslation } from "@/lib/i18n/LanguageProvider";
 import { lockScroll } from "@/components/ui/SmoothScroll";
@@ -33,7 +33,7 @@ const CARDS: CardStyle[] = [
 
 function Drawer({ domain, onClose }: { domain: DomainKey; onClose: () => void }) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const item = t.pillars.items[domain];
   const Glyph = PillarGlyph[domain];
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -123,7 +123,7 @@ function Drawer({ domain, onClose }: { domain: DomainKey; onClose: () => void })
 
 export function PillarsBento() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const [open, setOpen] = useState<DomainKey | null>(null);
   const close = useCallback(() => setOpen(null), []);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotionConfig, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import type { DomainKey } from "@/lib/i18n/translations";
@@ -19,7 +19,7 @@ const NODES: { key: DomainKey; x: number; y: number }[] = [
 
 function KineticRibbon() {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const [active, setActive] = useState<DomainKey>("robotics");
 
   const mx = useMotionValue(0);
@@ -142,12 +142,12 @@ function KineticRibbon() {
 export function HeroSection() {
   const { t } = useTranslation();
   const quote = useQuote();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionConfig();
   const rise = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const } };
 
   return (
-    <section className="relative overflow-hidden pt-[76px]">
+    <section className="relative overflow-hidden pt-[calc(76px+var(--banner-h,0px))]">
       <div className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:py-24">
         <div>
