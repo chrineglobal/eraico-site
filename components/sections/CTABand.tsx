@@ -4,9 +4,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CalendarCheck } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import { Photo, PHOTOS } from "@/components/ui/Photo";
+import { useQuote } from "@/components/quote/QuoteProvider";
 
 export function CTABand() {
   const { t } = useTranslation();
+  const quote = useQuote();
   const reduce = useReducedMotion();
   return (
     <section className="px-5 pt-20 sm:px-8 lg:pt-28" aria-labelledby="cta-title">
@@ -21,10 +23,10 @@ export function CTABand() {
           <h2 id="cta-title" className="h2 max-w-xl">{t.cta.title}</h2>
           <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-white/90">{t.cta.text}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 font-semibold text-navy transition-colors hover:bg-navy hover:text-white">
+            <button type="button" onClick={() => quote.open()} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 font-semibold text-navy transition-colors hover:bg-navy hover:text-white">
               <CalendarCheck size={18} aria-hidden="true" />
               {t.cta.primary}
-            </a>
+            </button>
             <a href="#services" className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-white px-7 font-semibold text-white transition-colors hover:bg-white hover:text-navy">
               {t.cta.secondary}
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />

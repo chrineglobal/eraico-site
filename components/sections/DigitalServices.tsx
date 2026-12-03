@@ -4,12 +4,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Bot, Check, Globe, LayoutDashboard, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
 import { prefillContact, useTranslation } from "@/lib/i18n/LanguageProvider";
 import type { ServiceKey } from "@/lib/i18n/translations";
+import type { ServiceId } from "@/lib/i18n/quote";
 
-const SERVICES: { key: ServiceKey; Icon: LucideIcon }[] = [
-  { key: "web", Icon: Globe },
-  { key: "mobile", Icon: Smartphone },
-  { key: "software", Icon: LayoutDashboard },
-  { key: "automation", Icon: Bot },
+const SERVICES: { key: ServiceKey; Icon: LucideIcon; quote: ServiceId }[] = [
+  { key: "web", Icon: Globe, quote: "website" },
+  { key: "mobile", Icon: Smartphone, quote: "mobile" },
+  { key: "software", Icon: LayoutDashboard, quote: "saas" },
+  { key: "automation", Icon: Bot, quote: "task_automation" },
 ];
 
 export function DigitalServices() {
@@ -29,7 +30,7 @@ export function DigitalServices() {
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {SERVICES.map(({ key, Icon }, i) => {
+          {SERVICES.map(({ key, Icon, quote }, i) => {
             const s = t.services.items[key];
             return (
               <motion.article
@@ -62,7 +63,7 @@ export function DigitalServices() {
                 </ul>
                 <button
                   type="button"
-                  onClick={() => prefillContact({ domain: "digital" })}
+                  onClick={() => prefillContact({ services: [quote] })}
                   className="relative mt-8 inline-flex items-center gap-2 self-start text-sm font-semibold text-accent"
                 >
                   {t.services.start}

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
+import { QuoteProvider } from "@/components/quote/QuoteProvider";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { translations } from "@/lib/i18n/translations";
 import "./globals.css";
 
@@ -43,20 +45,51 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-sans antialiased">
-        {/* Animation du logo au chargement : une fois par session, désactivée si mouvement réduit */}
+        {/* Animation de l'emblème au chargement : une fois par session, désactivée si mouvement réduit */}
         <div id="intro" aria-hidden="true">
-          <div className="intro-inner">
-            <div className="intro-emblem-wrap">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="intro-emblem" src="/logos/eraico-emblem-white.svg" alt="" />
-              <span className="intro-shine" />
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="intro-word" src="/logos/eraico-logotype-white.svg" alt="" />
-            <div className="intro-bar"><span /></div>
-          </div>
+          <svg className="ix-svg" viewBox="0 0 710 275" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id="ix-mask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="750" height="315">
+                <path className="ix-reveal" d="M18 252 C70 190 120 100 160 62 C185 40 215 38 245 60 C300 105 360 175 430 215 C500 252 600 245 660 195 C705 155 700 70 640 35 C590 8 500 20 400 100" pathLength={1} fill="none" stroke="#fff" strokeWidth="78" strokeLinecap="round" strokeLinejoin="round" />
+              </mask>
+              <linearGradient id="ix-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#20A5F5" />
+                <stop offset="100%" stopColor="#0866D9" />
+              </linearGradient>
+              <filter id="ix-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" />
+              </filter>
+              <mask id="ix-emb" maskUnits="userSpaceOnUse" x="0" y="0" width="710" height="275">
+                <image href="/logos/eraico-emblem-white.svg" x="0" y="0" width="710" height="275" />
+              </mask>
+            </defs>
+            <g className="ix-stage">
+              <circle className="ix-ring2" cx="355" cy="137" r="250" pathLength={1} fill="none" stroke="#9FB3D1" strokeWidth="1.5" />
+              <circle className="ix-ring" cx="355" cy="137" r="225" pathLength={1} fill="none" stroke="url(#ix-grad)" strokeWidth="3" strokeLinecap="round" />
+              <path className="ix-trail" d="M18 252 C70 190 120 100 160 62 C185 40 215 38 245 60 C300 105 360 175 430 215 C500 252 600 245 660 195 C705 155 700 70 640 35 C590 8 500 20 400 100" pathLength={1} fill="none" stroke="#20A5F5" strokeWidth="10" strokeLinecap="round" filter="url(#ix-glow)" />
+              <g mask="url(#ix-mask)">
+                <image href="/logos/eraico-emblem-white.svg" x="0" y="0" width="710" height="275" />
+                <g mask="url(#ix-emb)">
+                  <rect className="ix-shine" x="0" y="0" width="710" height="275" fill="url(#ix-grad)" opacity="0.55" />
+                </g>
+              </g>
+              <g className="ix-comet">
+                <circle r="16" fill="#20A5F5" filter="url(#ix-glow)">
+                  <animateMotion dur="1.6s" repeatCount="indefinite" path="M18 252 C70 190 120 100 160 62 C185 40 215 38 245 60 C300 105 360 175 430 215 C500 252 600 245 660 195 C705 155 700 70 640 35 C590 8 500 20 400 100" />
+                </circle>
+                <circle r="6" fill="#FFFFFF">
+                  <animateMotion dur="1.6s" repeatCount="indefinite" path="M18 252 C70 190 120 100 160 62 C185 40 215 38 245 60 C300 105 360 175 430 215 C500 252 600 245 660 195 C705 155 700 70 640 35 C590 8 500 20 400 100" />
+                </circle>
+              </g>
+            </g>
+          </svg>
         </div>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <QuoteProvider>
+            <SmoothScroll />
+            {children}
+          </QuoteProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -5,7 +5,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
+import { lockScroll } from "@/components/ui/SmoothScroll";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { useQuote } from "@/components/quote/QuoteProvider";
 import type { Locale } from "@/lib/i18n/translations";
 
 function LangToggle({ compact = false }: { compact?: boolean }) {
@@ -35,6 +37,7 @@ function LangToggle({ compact = false }: { compact?: boolean }) {
 
 export function Navbar() {
   const { t } = useTranslation();
+  const quote = useQuote();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -50,9 +53,11 @@ export function Navbar() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.body.style.overflow = "hidden";
+    lockScroll(true);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      lockScroll(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -93,9 +98,9 @@ export function Navbar() {
         <div className="hidden items-center gap-2 xl:flex">
           <ThemeToggle />
           <LangToggle />
-          <a href="#contact" className="inline-flex h-11 items-center rounded-full bg-electric px-5 text-sm font-semibold text-white transition-colors hover:bg-navy dark:hover:bg-cyan dark:hover:text-navy">
+          <button type="button" onClick={() => quote.open()} className="inline-flex h-11 items-center rounded-full bg-electric px-5 text-sm font-semibold text-white transition-colors hover:bg-navy dark:hover:bg-cyan dark:hover:text-navy">
             {t.nav.cta}
-          </a>
+          </button>
         </div>
 
         <div className="flex items-center gap-1 xl:hidden">
@@ -150,9 +155,9 @@ export function Navbar() {
                   </li>
                 ))}
               </ul>
-              <a href="#contact" onClick={() => setOpen(false)} className="mt-auto inline-flex min-h-[52px] items-center justify-center rounded-full bg-electric px-6 font-semibold text-white hover:bg-navy dark:hover:bg-cyan dark:hover:text-navy">
+              <button type="button" onClick={() => { setOpen(false); quote.open(); }} className="mt-auto inline-flex min-h-[52px] items-center justify-center rounded-full bg-electric px-6 font-semibold text-white hover:bg-navy dark:hover:bg-cyan dark:hover:text-navy">
                 {t.nav.cta}
-              </a>
+              </button>
             </motion.div>
           </>
         )}

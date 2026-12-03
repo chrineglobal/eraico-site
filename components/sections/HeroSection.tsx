@@ -6,6 +6,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 import type { DomainKey } from "@/lib/i18n/translations";
 import { PillarGlyph } from "@/components/ui/PillarIcons";
+import { useQuote } from "@/components/quote/QuoteProvider";
 
 const FLOW_PATH =
   "M300 190 C360 100, 520 90, 540 190 C520 290, 360 280, 300 190 C240 100, 80 90, 60 190 C80 290, 240 280, 300 190 Z";
@@ -140,6 +141,7 @@ function KineticRibbon() {
 
 export function HeroSection() {
   const { t } = useTranslation();
+  const quote = useQuote();
   const reduce = useReducedMotion();
   const rise = (delay: number) =>
     reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const } };
@@ -165,10 +167,10 @@ export function HeroSection() {
               {t.hero.primary}
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
-            <a href="#contact" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-ink px-7 font-semibold text-ink transition-colors hover:bg-ink hover:text-page">
+            <button type="button" onClick={() => quote.open()} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border-2 border-ink px-7 font-semibold text-ink transition-colors hover:bg-ink hover:text-page">
               <MessageCircle size={18} />
               {t.hero.secondary}
-            </a>
+            </button>
           </motion.div>
           <motion.p {...rise(0.32)} className="signature mt-10 text-xs uppercase text-muted">
             Innovation Beyond Limits

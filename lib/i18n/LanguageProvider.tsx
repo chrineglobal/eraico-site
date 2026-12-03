@@ -57,8 +57,9 @@ export const PREFILL_EVENT = "eraico:prefill";
 export interface PrefillDetail {
   domain?: "energy" | "robotics" | "ai" | "digital";
   profile?: "individual" | "enterprise" | "institution";
+  services?: import("./quote").ServiceId[];
 }
-export function prefillContact(detail: PrefillDetail) {
+/** Ouvre l'assistant de devis, éventuellement pré-rempli. */
+export function prefillContact(detail: PrefillDetail = {}) {
   window.dispatchEvent(new CustomEvent<PrefillDetail>(PREFILL_EVENT, { detail }));
-  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 }

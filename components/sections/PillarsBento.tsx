@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { prefillContact, useTranslation } from "@/lib/i18n/LanguageProvider";
+import { lockScroll } from "@/components/ui/SmoothScroll";
 import type { DomainKey } from "@/lib/i18n/translations";
 import { PillarGlyph } from "@/components/ui/PillarIcons";
 import { Photo, PHOTOS } from "@/components/ui/Photo";
@@ -42,9 +43,11 @@ function Drawer({ domain, onClose }: { domain: DomainKey; onClose: () => void })
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    lockScroll(true);
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      lockScroll(false);
     };
   }, [onClose]);
 
@@ -55,7 +58,7 @@ function Drawer({ domain, onClose }: { domain: DomainKey; onClose: () => void })
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
-        className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-lg flex-col overflow-y-auto bg-card shadow-2xl"
+        data-lenis-prevent className="fixed inset-y-0 right-0 z-[61] flex w-full max-w-lg flex-col overflow-y-auto bg-card shadow-2xl"
         initial={reduce ? { opacity: 0 } : { x: "100%" }}
         animate={reduce ? { opacity: 1 } : { x: 0 }}
         exit={reduce ? { opacity: 0 } : { x: "100%" }}
