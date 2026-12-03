@@ -69,13 +69,14 @@ function default_settings(): array {
   return [
     'notify_emails' => [DEFAULT_NOTIFY_EMAIL],
     'public' => [
-      'sections' => ['order' => ['hero', 'impact', 'founder_guia', 'pillars', 'founder_christian', 'services', 'work', 'founder_princewill', 'audience', 'trust', 'team', 'cta', 'contact'], 'hidden' => []],
+      'sections' => ['order' => ['hero', 'impact', 'founder_guia', 'pillars', 'founder_christian', 'services', 'work', 'founder_princewill', 'audience', 'trust', 'team', 'blog', 'cta', 'contact'], 'hidden' => []],
       'animations' => ['intro' => true, 'smooth' => true, 'reveal' => true],
       'theme' => 'system',
       'banner' => ['enabled' => false, 'text' => ['fr' => '', 'en' => ''], 'link' => '', 'linkLabel' => ['fr' => '', 'en' => ''], 'style' => 'electric'],
       'whatsapp' => ['enabled' => false, 'number' => '', 'message' => ['fr' => 'Bonjour ERAICO, je souhaite parler de mon projet.', 'en' => 'Hello ERAICO, I would like to discuss my project.']],
       'popup' => ['enabled' => false, 'delay' => 20, 'title' => ['fr' => '', 'en' => ''], 'text' => ['fr' => '', 'en' => ''], 'cta' => ['fr' => 'Demander un devis', 'en' => 'Request a quote']],
-      'integrations' => ['ga4' => '', 'metaPixel' => ''],
+      'integrations' => ['ga4' => '', 'metaPixel' => '', 'gscVerify' => '', 'bingVerify' => ''],
+      'works' => null,
       'seo' => ['title' => ['fr' => '', 'en' => ''], 'description' => ['fr' => '', 'en' => '']],
       'form' => ['steps' => ['org' => true, 'budget' => true], 'requirePhone' => true, 'contactEmail' => 'contact@eraico.cm'],
     ],
