@@ -7,9 +7,25 @@ RedirectMatch 403 ^/_leads(/|$)
 <FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|jsonl|log)$">
   Require all denied
 </FilesMatch>
-<Files "_bootstrap.php">
+<FilesMatch "^_(bootstrap|blog|blog_seed)\.php$">
   Require all denied
-</Files>
+</FilesMatch>
+RedirectMatch 403 ^/api/lib(/|$)
+
+# Blog, sitemap, robots, RSS et accueil : générés par PHP pour un référencement complet
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^blog-template(/.*)?$ - [R=404,L]
+  RewriteRule ^blog/?$ api/blog.php?view=index [L,QSA]
+  RewriteRule ^blog/categorie/([a-z0-9-]+)/?$ api/blog.php?view=index&cat=$1 [L,QSA]
+  RewriteRule ^blog/([a-z0-9-]+)/?$ api/blog.php?view=post&slug=$1 [L,QSA]
+  RewriteRule ^sitemap\.xml$ api/seo.php?f=sitemap [L]
+  RewriteRule ^robots\.txt$ api/seo.php?f=robots [L]
+  RewriteRule ^(rss|feed)\.xml$ api/seo.php?f=rss [L]
+  RewriteRule ^([a-f0-9]{32})\.txt$ api/seo.php?f=key&k=$1 [L]
+  RewriteRule ^(index\.html)?$ api/seo.php?f=home [L]
+</IfModule>
 
 # Sécurité de base
 <IfModule mod_headers.c>

@@ -4,17 +4,18 @@ import Image from "next/image";
 import { Globe, Mail, MapPin } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
 
-export function Footer() {
+export function Footer({ home = "" }: { home?: string } = {}) {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   const links = [
-    { href: "#energy", label: t.nav.energy },
-    { href: "#robotics", label: t.nav.robotics },
-    { href: "#ai", label: t.nav.ai },
-    { href: "#services", label: t.nav.services },
-    { href: "#work", label: t.nav.work },
-    { href: "#team", label: t.nav.team },
-    { href: "#contact", label: t.nav.contact },
+    { href: `${home}#energy`, label: t.nav.energy },
+    { href: `${home}#robotics`, label: t.nav.robotics },
+    { href: `${home}#ai`, label: t.nav.ai },
+    { href: `${home}#services`, label: t.nav.services },
+    { href: `${home}#work`, label: t.nav.work },
+    { href: `${home}#team`, label: t.nav.team },
+    { href: "/blog/", label: t.nav.blog },
+    { href: `${home}#contact`, label: t.nav.contact },
   ];
 
   return (

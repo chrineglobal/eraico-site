@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
 import { translations, type Dictionary, type Locale } from "./translations";
 import { quoteTranslations, type QuoteDict } from "./quote";
+import type { Work } from "../works";
 
 const STORAGE_KEY = "eraico-locale";
 const SITE_CACHE = "eraico-site";
@@ -11,7 +12,7 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 /* ---------- Réglages publics pilotés par le tableau de bord ---------- */
 export type SectionKey =
   | "hero" | "impact" | "founder_guia" | "pillars" | "founder_christian" | "services" | "work"
-  | "founder_princewill" | "audience" | "trust" | "team" | "cta" | "contact";
+  | "founder_princewill" | "audience" | "trust" | "team" | "blog" | "cta" | "contact";
 
 type L10n = { fr: string; en: string };
 export interface PublicSettings {
@@ -21,12 +22,13 @@ export interface PublicSettings {
   banner: { enabled: boolean; text: L10n; link: string; linkLabel: L10n; style: "electric" | "navy" | "cyan" };
   whatsapp: { enabled: boolean; number: string; message: L10n };
   popup: { enabled: boolean; delay: number; title: L10n; text: L10n; cta: L10n };
-  integrations: { ga4: string; metaPixel: string };
+  integrations: { ga4: string; metaPixel: string; gscVerify: string; bingVerify: string };
+  works: Work[] | null;
   seo: { title: L10n; description: L10n };
   form: { steps: { org: boolean; budget: boolean }; requirePhone: boolean; contactEmail: string };
 }
 
-export const DEFAULT_ORDER: SectionKey[] = ["hero", "impact", "founder_guia", "pillars", "founder_christian", "services", "work", "founder_princewill", "audience", "trust", "team", "cta", "contact"];
+export const DEFAULT_ORDER: SectionKey[] = ["hero", "impact", "founder_guia", "pillars", "founder_christian", "services", "work", "founder_princewill", "audience", "trust", "team", "blog", "cta", "contact"];
 const L = (fr = "", en = ""): L10n => ({ fr, en });
 export const DEFAULT_SETTINGS: PublicSettings = {
   sections: { order: DEFAULT_ORDER, hidden: [] },
@@ -35,7 +37,8 @@ export const DEFAULT_SETTINGS: PublicSettings = {
   banner: { enabled: false, text: L(), link: "", linkLabel: L(), style: "electric" },
   whatsapp: { enabled: false, number: "", message: L() },
   popup: { enabled: false, delay: 20, title: L(), text: L(), cta: L("Demander un devis", "Request a quote") },
-  integrations: { ga4: "", metaPixel: "" },
+  integrations: { ga4: "", metaPixel: "", gscVerify: "", bingVerify: "" },
+  works: null,
   seo: { title: L(), description: L() },
   form: { steps: { org: true, budget: true }, requirePhone: true, contactEmail: "contact@eraico.cm" },
 };
@@ -117,6 +120,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    // Les pages du blog portent leur propre titre (rendu côté serveur).
+    if (window.location.pathname.startsWith("/blog")) return;
     const seo = site.settings.seo;
     document.title = seo.title[locale] || translations[locale].meta.title;
     const desc = seo.description[locale] || translations[locale].meta.description;

@@ -43,7 +43,15 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
     window.addEventListener(PREFILL_EVENT, onPrefill);
     // Lien direct : …/#devis ouvre l'assistant
     if (window.location.hash === "#devis") open();
-    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
+    // Tout lien « #devis » ou élément [data-quote] (articles du blog, contenus publiés) ouvre l'assistant sur place.
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest?.('[data-quote], a[href="#devis"], a[href="/#devis"]');
+      if (!el || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      open();
+    };
+    document.addEventListener("click", onClick);
+    return () => { window.removeEventListener(PREFILL_EVENT, onPrefill); document.removeEventListener("click", onClick); };
   }, [open]);
 
   const value = useMemo(() => ({ open, close }), [open, close]);

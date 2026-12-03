@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import {
-  Activity, BarChart3, ExternalLink, FileText, Inbox, LayoutDashboard, Layers, LogOut, Megaphone, Menu, Search, Settings2, Sparkles, UserCog, Users, X,
+  Activity, BarChart3, BriefcaseBusiness, Newspaper, ExternalLink, FileText, Inbox, LayoutDashboard, Layers, LogOut, Megaphone, Menu, Search, Settings2, Sparkles, UserCog, Users, X,
   type LucideIcon,
 } from "lucide-react";
 import { api, can, ROLE_LABEL, setCsrf, type User } from "./api";
@@ -14,6 +14,8 @@ import { Leads } from "./panels/Leads";
 import { ContentEditor } from "./panels/ContentEditor";
 import { SectionsPanel, AppearancePanel, FormPanel, ElementsPanel, SeoPanel } from "./panels/Settings";
 import { UsersPanel, ActivityPanel, AccountPanel } from "./panels/Team";
+import { BlogPanel } from "./panels/Blog";
+import { WorksPanel } from "./panels/Works";
 
 /* ---------- Réglages partagés entre les panneaux ---------- */
 type AnySettings = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -21,7 +23,7 @@ interface SettingsCtx { settings: AnySettings | null; save: (patch: AnySettings)
 const SettingsContext = createContext<SettingsCtx>({ settings: null, save: async () => {}, user: null });
 export const useAdmin = () => useContext(SettingsContext);
 
-type PanelKey = "overview" | "analytics" | "leads" | "content" | "sections" | "appearance" | "form" | "elements" | "seo" | "users" | "activity" | "account";
+type PanelKey = "overview" | "analytics" | "leads" | "blog" | "works" | "content" | "sections" | "appearance" | "form" | "elements" | "seo" | "users" | "activity" | "account";
 const NAV: { group: string; items: { key: PanelKey; label: string; Icon: LucideIcon; role?: "admin" | "editor" }[] }[] = [
   { group: "Suivi", items: [
     { key: "overview", label: "Vue d'ensemble", Icon: LayoutDashboard },
@@ -29,6 +31,8 @@ const NAV: { group: string; items: { key: PanelKey; label: string; Icon: LucideI
     { key: "leads", label: "Demandes de devis", Icon: Inbox },
   ] },
   { group: "Site web", items: [
+    { key: "blog", label: "Blog", Icon: Newspaper },
+    { key: "works", label: "Réalisations", Icon: BriefcaseBusiness },
     { key: "content", label: "Textes & images", Icon: FileText },
     { key: "sections", label: "Sections", Icon: Layers },
     { key: "elements", label: "Bannière, WhatsApp, popup", Icon: Megaphone },
@@ -126,7 +130,7 @@ export function AdminApp() {
   const current = items.flatMap((g) => g.items).find((i) => i.key === panel) ?? items[0].items[0];
 
   const content: Record<PanelKey, ReactNode> = {
-    overview: <Overview onOpen={setPanel} />, analytics: <Analytics />, leads: <Leads />, content: <ContentEditor />,
+    overview: <Overview onOpen={setPanel} />, analytics: <Analytics />, leads: <Leads />, blog: <BlogPanel />, works: <WorksPanel />, content: <ContentEditor />,
     sections: <SectionsPanel />, appearance: <AppearancePanel />, form: <FormPanel />, elements: <ElementsPanel />, seo: <SeoPanel />,
     users: <UsersPanel />, activity: <ActivityPanel />, account: <AccountPanel />,
   };

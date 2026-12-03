@@ -3,9 +3,7 @@
 import { motion, useReducedMotionConfig } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/LanguageProvider";
-
-type MockKind = "dashboard" | "mobile" | "market" | "website";
-const KINDS: MockKind[] = ["dashboard", "mobile", "market", "website"];
+import { defaultWorks, type MockKind } from "@/lib/works";
 
 /** Maquettes d'interface stylisées (aux couleurs ERAICO) illustrant chaque type de produit. */
 function Mock({ kind }: { kind: MockKind }) {
@@ -115,8 +113,10 @@ function Mock({ kind }: { kind: MockKind }) {
 }
 
 export function WorkShowcase() {
-  const { t } = useTranslation();
+  const { t, locale, settings } = useTranslation();
   const reduce = useReducedMotionConfig();
+  const works = (settings.works ?? defaultWorks()).filter((w) => !w.hidden);
+  if (works.length === 0) return null;
 
   return (
     <section id="work" className="scroll-mt-20 py-20 lg:py-28" aria-labelledby="work-title">
@@ -128,12 +128,13 @@ export function WorkShowcase() {
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {t.work.items.map((p, i) => {
+          {works.map((w, i) => {
+            const p = { ...w, category: w.category[locale] || w.category.fr, text: w.text[locale] || w.text.fr };
             const live = p.status === "live";
             const Wrapper = p.url ? "a" : "div";
             return (
               <motion.div
-                key={p.name}
+                key={p.id}
                 initial={reduce ? false : { opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -146,12 +147,17 @@ export function WorkShowcase() {
                   <div className="relative h-60 overflow-hidden bg-gradient-to-br from-electric via-electric to-navy">
                     <div className="grid-lines-dark absolute inset-0" aria-hidden="true" />
                     <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-cyan/40 blur-3xl" aria-hidden="true" />
-                    <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]" aria-hidden="true">
-                      <Mock kind={KINDS[i % KINDS.length]} />
-                    </div>
+                    {p.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={p.image} alt={`${p.name} — ${p.category}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    ) : (
+                      <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]" aria-hidden="true">
+                        <Mock kind={p.mock} />
+                      </div>
+                    )}
                     <span className={`absolute left-5 top-5 rounded-full px-3 py-1 text-xs font-semibold ${live ? "bg-white text-navy" : "bg-cyan text-navy"}`}>
                       {live ? "● " : ""}
-                      {t.work.status[p.status as "live" | "progress"]}
+                      {t.work.status[p.status]}
                     </span>
                   </div>
                   <div className="p-7">

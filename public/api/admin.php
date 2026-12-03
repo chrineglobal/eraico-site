@@ -64,6 +64,28 @@ function stats(): array {
   ];
 }
 
+/** Réalisations : liste nettoyée (textes bornés, liens http(s) ou chemins locaux uniquement). */
+function clean_works($list): ?array {
+  if ($list === null) return null;
+  $out = [];
+  $l10n = fn($v, int $max) => ['fr' => is_array($v) ? mb_substr(trim((string) ($v['fr'] ?? '')), 0, $max) : '', 'en' => is_array($v) ? mb_substr(trim((string) ($v['en'] ?? '')), 0, $max) : ''];
+  $link = fn($u) => (is_string($u) && preg_match('#^(https?://|/)[^\s"<>]*$#', trim($u))) ? trim($u) : '';
+  foreach (array_slice((array) $list, 0, 40) as $w) {
+    if (!is_array($w) || trim((string) ($w['name'] ?? '')) === '') continue;
+    $out[] = [
+      'id' => preg_replace('/[^a-z0-9-]/', '', (string) ($w['id'] ?? '')) ?: bin2hex(random_bytes(4)),
+      'name' => mb_substr(trim((string) $w['name']), 0, 80),
+      'category' => $l10n($w['category'] ?? [], 80), 'text' => $l10n($w['text'] ?? [], 600),
+      'tags' => array_slice(array_values(array_filter(array_map(fn($t) => mb_substr(trim((string) $t), 0, 30), (array) ($w['tags'] ?? [])))), 0, 6),
+      'url' => $link($w['url'] ?? ''), 'image' => $link($w['image'] ?? ''),
+      'status' => ($w['status'] ?? '') === 'progress' ? 'progress' : 'live',
+      'mock' => in_array($w['mock'] ?? '', ['dashboard', 'mobile', 'market', 'website'], true) ? $w['mock'] : 'website',
+      'hidden' => !empty($w['hidden']),
+    ];
+  }
+  return $out;
+}
+
 switch ($action) {
   /* ----- Tableau de bord ----- */
   case 'stats':
@@ -118,8 +140,11 @@ switch ($action) {
     }
     if (isset($in['public']['integrations'])) {
       $g = (string) ($in['public']['integrations']['ga4'] ?? ''); $m = (string) ($in['public']['integrations']['metaPixel'] ?? '');
-      $in['public']['integrations'] = ['ga4' => preg_match('/^G-[A-Z0-9]{4,15}$/', $g) ? $g : '', 'metaPixel' => preg_match('/^\d{6,20}$/', $m) ? $m : ''];
+      $gv = (string) ($in['public']['integrations']['gscVerify'] ?? ''); $bv = (string) ($in['public']['integrations']['bingVerify'] ?? '');
+      $in['public']['integrations'] = ['ga4' => preg_match('/^G-[A-Z0-9]{4,15}$/', $g) ? $g : '', 'metaPixel' => preg_match('/^\d{6,20}$/', $m) ? $m : '',
+        'gscVerify' => preg_match('/^[A-Za-z0-9_-]{10,100}$/', $gv) ? $gv : '', 'bingVerify' => preg_match('/^[A-Za-z0-9_-]{10,100}$/', $bv) ? $bv : ''];
     }
+    if (array_key_exists('works', $in['public'] ?? [])) $in['public']['works'] = clean_works($in['public']['works']);
     set_setting('site', array_merge_deep($cur, $in));
     audit($u, 'settings.save', implode(', ', array_keys($in['public'] ?? [])) . (isset($in['notify_emails']) ? ' notify_emails' : ''));
     reply(200, ['ok' => true, 'settings' => all_settings()]);

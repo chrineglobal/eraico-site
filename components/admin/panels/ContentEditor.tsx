@@ -20,7 +20,8 @@ const GROUPS: { key: string; label: string; scope: "site" | "quote" }[] = [
   { key: "founders", label: "Mots des fondateurs", scope: "site" },
   { key: "pillars", label: "Trois pôles", scope: "site" },
   { key: "services", label: "Services numériques", scope: "site" },
-  { key: "work", label: "Réalisations", scope: "site" },
+  { key: "work", label: "Réalisations (titres)", scope: "site" },
+  { key: "blog", label: "Blog (titres)", scope: "site" },
   { key: "audience", label: "Solutions par profil", scope: "site" },
   { key: "trust", label: "Méthode & chiffres clés", scope: "site" },
   { key: "team", label: "Équipe", scope: "site" },
@@ -101,7 +102,8 @@ export function ContentEditor() {
 
   const paths = useMemo(() => {
     const root = g.scope === "quote" ? [] : [g.key];
-    const all = leaves(getIn(base("fr"), root), root);
+    // Les projets eux-mêmes se gèrent dans « Réalisations ».
+    const all = leaves(getIn(base("fr"), root), root).filter((p) => !(p[0] === "work" && p[1] === "items"));
     if (!query) return all;
     const qq = query.toLowerCase();
     return all.filter((p) => label(p).toLowerCase().includes(qq) || ["fr", "en"].some((l) => String(getIn(scopeOver(l as "fr"), p) ?? getIn(base(l as "fr"), p) ?? "").toLowerCase().includes(qq)));

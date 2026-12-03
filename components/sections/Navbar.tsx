@@ -36,7 +36,7 @@ function LangToggle({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function Navbar() {
+export function Navbar({ home = "" }: { home?: string } = {}) {
   const { t } = useTranslation();
   const quote = useQuote();
   const reduce = useReducedMotionConfig();
@@ -66,13 +66,14 @@ export function Navbar() {
   }, [open]);
 
   const links = [
-    { href: "#energy", label: t.nav.energy },
-    { href: "#robotics", label: t.nav.robotics },
-    { href: "#ai", label: t.nav.ai },
-    { href: "#services", label: t.nav.services },
-    { href: "#work", label: t.nav.work },
-    { href: "#team", label: t.nav.team },
-    { href: "#contact", label: t.nav.contact },
+    { href: `${home}#energy`, label: t.nav.energy },
+    { href: `${home}#robotics`, label: t.nav.robotics },
+    { href: `${home}#ai`, label: t.nav.ai },
+    { href: `${home}#services`, label: t.nav.services },
+    { href: `${home}#work`, label: t.nav.work },
+    { href: `${home}#team`, label: t.nav.team },
+    { href: "/blog/", label: t.nav.blog },
+    { href: `${home}#contact`, label: t.nav.contact },
   ];
 
   return (
@@ -84,7 +85,7 @@ export function Navbar() {
     >
       <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8" aria-label="Principal">
         {/* Zone de protection du logo : padding vertical ≥ hauteur du « E » */}
-        <a href="#top" aria-label={t.nav.home} className="flex shrink-0 items-center py-3">
+        <a href={home ? "/" : "#top"} aria-label={t.nav.home} className="flex shrink-0 items-center py-3">
           <Image src="/logos/eraico-horizontal.svg" alt="ERAICO — Innovation Beyond Limits" width={176} height={26} priority className="h-auto w-[160px] min-w-[160px] sm:w-[176px] dark:hidden" />
           <Image src="/logos/eraico-horizontal-white.svg" alt="ERAICO — Innovation Beyond Limits" width={176} height={26} priority className="hidden h-auto w-[160px] min-w-[160px] sm:w-[176px] dark:block" />
         </a>

@@ -204,6 +204,18 @@ export function SeoPanel() {
           <Input label="Meta Pixel — ID" placeholder="123456789012345" value={draft.integrations.metaPixel} disabled={!admin} onChange={(v) => setDraft({ ...draft, integrations: { ...draft.integrations, metaPixel: v.trim() } })} />
         </div>
       </Card>
+      <Card title="Visibilité sur Google et Bing">
+        <ol className="mb-5 list-decimal space-y-1.5 pl-5 text-sm text-muted">
+          <li>Ouvrez <a className="text-accent underline" href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>, ajoutez le site (« Préfixe d'URL ») et choisissez la vérification par <strong>balise HTML</strong>.</li>
+          <li>Copiez uniquement le code entre <code>content=&quot;…&quot;</code> dans le champ ci-dessous, publiez, puis cliquez sur « Valider » dans Search Console.</li>
+          <li>Dans « Sitemaps », envoyez : <code className="select-all rounded bg-surface px-1.5 py-0.5 text-ink">{typeof window !== "undefined" ? window.location.origin : ""}/sitemap.xml</code></li>
+        </ol>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input label="Code de vérification Google Search Console" placeholder="ex. AbC123xYz…" value={draft.integrations.gscVerify ?? ""} disabled={!admin} onChange={(v) => setDraft({ ...draft, integrations: { ...draft.integrations, gscVerify: v.replace(/.*content="([^"]+)".*/, "$1").trim() } })} />
+          <Input label="Code de vérification Bing Webmaster Tools" placeholder="ex. 1A2B3C4D…" value={draft.integrations.bingVerify ?? ""} disabled={!admin} onChange={(v) => setDraft({ ...draft, integrations: { ...draft.integrations, bingVerify: v.replace(/.*content="([^"]+)".*/, "$1").trim() } })} />
+        </div>
+        <p className="mt-4 text-xs text-muted">Déjà automatique : plan du site, fichier robots.txt, flux RSS, données structurées (Organisation, Article, Fil d&apos;Ariane), balises Open Graph pour les partages, et notification immédiate de Bing à chaque publication (IndexNow).</p>
+      </Card>
       <SaveBar dirty={dirty} busy={busy} err={err} disabled={!editable} onSave={() => publish({ public: admin ? draft : { seo: draft.seo } })} />
     </Stack>
   );

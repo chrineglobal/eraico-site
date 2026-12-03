@@ -14,6 +14,7 @@ import { CTABand } from "@/components/sections/CTABand";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { FounderWord } from "@/components/sections/FounderWord";
+import { BlogTeaser } from "@/components/sections/BlogTeaser";
 
 const REGISTRY: Record<SectionKey, () => ReactNode> = {
   hero: () => <HeroSection />,
@@ -27,6 +28,7 @@ const REGISTRY: Record<SectionKey, () => ReactNode> = {
   audience: () => <AudienceTabs />,
   trust: () => <TrustMetrics />,
   team: () => <TeamSection />,
+  blog: () => <BlogTeaser />,
   cta: () => <CTABand />,
   contact: () => <ContactSection />,
 };
@@ -35,8 +37,13 @@ const REGISTRY: Record<SectionKey, () => ReactNode> = {
 export function Sections() {
   const { settings } = useTranslation();
   const { order, hidden } = settings.sections;
-  // Les sections absentes de l'ordre enregistré (ajoutées plus tard) sont placées à la fin.
-  const keys = [...order.filter((k) => k in REGISTRY), ...DEFAULT_ORDER.filter((k) => !order.includes(k))];
+  // Les sections ajoutées après l'enregistrement de l'ordre reprennent leur place par défaut.
+  const keys = order.filter((k) => k in REGISTRY);
+  DEFAULT_ORDER.forEach((k, i) => {
+    if (keys.includes(k)) return;
+    const prev = DEFAULT_ORDER.slice(0, i).reverse().find((x) => keys.includes(x));
+    keys.splice(prev ? keys.indexOf(prev) + 1 : 0, 0, k);
+  });
   return (
     <MotionConfig reducedMotion={settings.animations.reveal ? "user" : "always"}>
       {keys.filter((k) => !hidden.includes(k)).map((k) => (
