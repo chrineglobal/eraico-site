@@ -36,7 +36,7 @@ function stats(): array {
   }
 
   $top = fn(string $col, string $where = "type='pageview'", int $limit = 8) =>
-    $q("SELECT COALESCE(NULLIF($col,''),'(direct)') label, COUNT(DISTINCT visitor) n FROM events WHERE day >= ? AND $where GROUP BY label ORDER BY n DESC LIMIT $limit", [$from])->fetchAll();
+    $q("SELECT COALESCE(NULLIF($col,''),'(direct)') AS label, COUNT(DISTINCT visitor) AS n FROM events WHERE day >= ? AND $where GROUP BY 1 ORDER BY n DESC LIMIT $limit", [$from])->fetchAll();
 
   $clicks = $q("SELECT label, COUNT(*) n FROM events WHERE day >= ? AND type='click' GROUP BY label ORDER BY n DESC LIMIT 10", [$from])->fetchAll();
   $sections = $q("SELECT label, COUNT(DISTINCT session) n FROM events WHERE day >= ? AND type='section' GROUP BY label ORDER BY n DESC", [$from])->fetchAll();
